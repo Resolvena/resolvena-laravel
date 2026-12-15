@@ -1,0 +1,80 @@
+{
+    "name": "resolvena/laravel",
+    "description": "The Resolvena AI support messenger for Laravel: one Blade component puts it on the page and introduces the signed-in user with proof.",
+    "keywords": [
+        "laravel",
+        "resolvena",
+        "customer-support",
+        "live-chat",
+        "ai-chatbot",
+        "messenger",
+        "persian"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/Resolvena/resolvena-laravel",
+    "support": {
+        "issues": "https://github.com/Resolvena/resolvena-laravel/issues",
+        "source": "https://github.com/Resolvena/resolvena-laravel",
+        "security": "https://github.com/Resolvena/resolvena-laravel/security/policy"
+    },
+    "authors": [
+        {
+            "name": "Resolvena",
+            "homepage": "https://resolvena.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/view": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.13",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Resolvena\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Resolvena\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Resolvena\\Laravel\\ResolvenaServiceProvider"
+            ],
+            "aliases": {
+                "Resolvena": "Resolvena\\Laravel\\Facades\\Resolvena"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "pint --test",
+        "lint:fix": "pint",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "check": [
+            "@lint",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "scripts-descriptions": {
+        "test": "The package tests, on Orchestra Testbench.",
+        "lint": "Laravel's code style, with Pint.",
+        "analyse": "Static analysis with Larastan."
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

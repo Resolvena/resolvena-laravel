@@ -1,0 +1,9 @@
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/.phpunit.result.cache
+/build/
+/phpunit.xml
+/phpstan.neon
+.DS_Store
+Thumbs.db

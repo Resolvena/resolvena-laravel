@@ -1,0 +1,29 @@
+name: Bug report
+description: Something does not do what the README says it does.
+labels: [bug]
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Package, Laravel and PHP versions
+      placeholder: "resolvena/laravel 0.1.0, Laravel 12.69, PHP 8.3"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The layout or the call that shows it, and the config that matters.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: The tag that was printed, or the exception
+      render: text

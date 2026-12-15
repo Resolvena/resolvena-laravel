@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions about your resolvena workspace
+    url: mailto:support@resolvena.com
+    about: Account, billing and messenger-settings questions go to support, not the package tracker.
+  - name: Security
+    url: https://github.com/Resolvena/resolvena-laravel/security/policy
+    about: Please report vulnerabilities privately.
