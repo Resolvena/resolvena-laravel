@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Resolvena\Laravel\Tests;
 
-use Resolvena\Laravel\ResolvenaServiceProvider;
 use Illuminate\Auth\GenericUser;
 use Orchestra\Testbench\TestCase as Orchestra;
+use Resolvena\Laravel\ResolvenaServiceProvider;
 
 abstract class TestCase extends Orchestra
 {

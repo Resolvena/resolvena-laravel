@@ -6,7 +6,7 @@ body:
     id: versions
     attributes:
       label: Package, Laravel and PHP versions
-      placeholder: "resolvena/laravel 0.1.0, Laravel 12.69, PHP 8.3"
+      placeholder: "resolvena/laravel 0.1.1, Laravel 12.69, PHP 8.3"
     validations:
       required: true
   - type: textarea

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Resolvena\Laravel\Tests;
 
-use Resolvena\Laravel\Facades\Resolvena;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
+use Resolvena\Laravel\Facades\Resolvena;
 
 /** The tag on the page: when it appears, and what it carries. */
 final class TagTest extends TestCase

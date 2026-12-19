@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Resolvena\Laravel;
 
-use Resolvena\Laravel\View\Components\Messenger;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
+use Resolvena\Laravel\View\Components\Messenger;
 
 /**
  * Wires the package in: the config, one singleton, a Blade component and a

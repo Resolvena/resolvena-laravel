@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Resolvena\Laravel\View\Components;
 
-use Resolvena\Laravel\Resolvena;
 use Illuminate\Support\HtmlString;
 use Illuminate\View\Component;
+use Resolvena\Laravel\Resolvena;
 
 /**
  * `<x-resolvena />` — the messenger tag as a Blade component.
