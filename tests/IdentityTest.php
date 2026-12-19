@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Resolvena\Laravel\Tests;
 
-use Resolvena\Laravel\Facades\Resolvena;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Resolvena\Laravel\Facades\Resolvena;
 
 /** Who the tag says is signed in, and the proof beside it. */
 final class IdentityTest extends TestCase
