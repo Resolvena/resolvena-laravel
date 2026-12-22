@@ -22,8 +22,8 @@ return [
     |
     | Both come from Settings → Install in your resolvena workspace. The key is
     | public — it is on every page. The identity secret is not: it signs the
-    | id of the signed-in user on this server, and must never reach a
-    | browser. Keep it in .env, not in this file.
+    | signed-in user on this server, and must never reach a browser. Keep it
+    | in .env, not in this file.
     |
     */
 
@@ -54,17 +54,23 @@ return [
     | Signed-in users
     |--------------------------------------------------------------------------
     |
-    | When on, the tag carries the authenticated user's id, email and name,
-    | with the id signed by the secret above, so the agent greets them by
-    | name and nobody can pretend to be somebody else. `guard` picks which
-    | guard to ask; null is the default one. Resolvena::identifyUsing() in a
-    | service provider changes what is sent.
+    | When on, the tag carries the authenticated user's identity. With a
+    | secret, the default is an HS256 JWT (`data-user-token`) that proves
+    | the id and the profile fields inside it. Set signature to `hmac` to
+    | keep the older handoff, which signs only the id. `token_ttl` is how
+    | long a JWT lives, in seconds: 3600 by default, never more than 86400.
+    | `guard` picks which guard to ask; null is the default one.
+    | Resolvena::identifyUsing() in a service provider changes what is sent.
     |
     */
 
     'identify' => (bool) env('RESOLVENA_IDENTIFY', true),
 
     'guard' => env('RESOLVENA_GUARD'),
+
+    'signature' => env('RESOLVENA_SIGNATURE', 'jwt'),
+
+    'token_ttl' => (int) env('RESOLVENA_TOKEN_TTL', 3600),
 
     /*
     |--------------------------------------------------------------------------

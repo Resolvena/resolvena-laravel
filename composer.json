@@ -1,6 +1,6 @@
 {
     "name": "resolvena/laravel",
-    "description": "The Resolvena AI support messenger for Laravel: one Blade component puts it on the page and introduces the signed-in user with proof.",
+    "description": "The Resolvena AI support messenger for Laravel: one Blade component puts it on the page and introduces the signed-in user with a signed JWT.",
     "keywords": [
         "laravel",
         "resolvena",

@@ -4,6 +4,16 @@ All notable changes to `resolvena/laravel`. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+### Added
+
+- HS256 JWT identity handoff, signed on the server with the workspace secret. With a secret set, the tag carries `data-user-token` by default. Tokens include `sub`, `iat`, `exp`, and optional `name`, `email`, `phone`, `plan` and `attributes`. Default lifetime is 3600 seconds, capped at 86400. `Resolvena::token()` issues a token for the signed-in user or for a given identity.
+- `phone` and `attributes` (a flat scalar map, at most 50 keys) in user extraction and `Resolvena::identifyUsing()`.
+- `signature` (`jwt` or `hmac`) and `token_ttl` in `config/resolvena.php`.
+
+### Changed
+
+- JWT is the default proof when a secret is configured. Legacy HMAC (`Resolvena::sign()`, `data-user` with `hash`) remains available with `RESOLVENA_SIGNATURE=hmac`. Without a secret, unsigned `data-user` is unchanged.
+
 ## [0.1.1] — 2026-12-19
 
 ### Fixed

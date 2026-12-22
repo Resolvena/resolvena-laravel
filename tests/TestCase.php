@@ -48,4 +48,46 @@ abstract class TestCase extends Orchestra
 
         return json_decode(html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5), true);
     }
+
+    /** The data-user-token JWT out of a rendered tag. */
+    protected function tokenOn(string $html): ?string
+    {
+        if (! preg_match('/data-user-token="([^"]*)"/', $html, $m)) {
+            return null;
+        }
+
+        return html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5);
+    }
+
+    /**
+     * Header and payload of an HS256 JWT, after checking the signature.
+     *
+     * @return array{0: array<string, mixed>, 1: array<string, mixed>}
+     */
+    protected function decodeJwt(string $token, string $secret = self::SECRET): array
+    {
+        $parts = explode('.', $token);
+        $this->assertCount(3, $parts, 'a JWT has three segments');
+
+        [$headerPart, $payloadPart, $signaturePart] = $parts;
+        $expected = rtrim(strtr(base64_encode(hash_hmac('sha256', $headerPart.'.'.$payloadPart, $secret, true)), '+/', '-_'), '=');
+        $this->assertSame($expected, $signaturePart);
+
+        $header = json_decode($this->base64UrlDecode($headerPart), true);
+        $payload = json_decode($this->base64UrlDecode($payloadPart), true);
+        $this->assertIsArray($header);
+        $this->assertIsArray($payload);
+
+        return [$header, $payload];
+    }
+
+    private function base64UrlDecode(string $data): string
+    {
+        $remainder = strlen($data) % 4;
+        if ($remainder > 0) {
+            $data .= str_repeat('=', 4 - $remainder);
+        }
+
+        return (string) base64_decode(strtr($data, '-_', '+/'), true);
+    }
 }

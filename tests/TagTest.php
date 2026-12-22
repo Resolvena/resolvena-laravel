@@ -20,6 +20,7 @@ final class TagTest extends TestCase
         $this->assertStringContainsString('data-locale="en"', $html);
         $this->assertStringEndsWith('></script>', $html);
         $this->assertStringNotContainsString('data-user', $html, 'a visitor is nobody');
+        $this->assertStringNotContainsString('data-user-token', $html);
     }
 
     public function test_nothing_is_printed_without_a_key(): void
@@ -119,5 +120,19 @@ final class TagTest extends TestCase
         $this->assertStringNotContainsString('<script>"', $html);
         $this->assertStringNotContainsString('</script>"', $html);
         $this->assertSame('Sara "<script>" O\'Neil', $this->userOn($html)['name'], 'and the browser reads it back intact');
+    }
+
+    public function test_a_jwt_rides_on_the_tag_when_the_secret_is_set(): void
+    {
+        config()->set('resolvena.secret', self::SECRET);
+        $this->signIn();
+
+        $html = Resolvena::tag()->toHtml();
+
+        $this->assertStringContainsString('data-user-token="', $html);
+        $this->assertStringNotContainsString('data-user=', $html);
+        $this->assertStringNotContainsString(self::SECRET, $html);
+        $this->assertNotNull($this->tokenOn($html));
+        $this->assertSame(Resolvena::attributes()['data-user-token'], $this->tokenOn($html));
     }
 }
