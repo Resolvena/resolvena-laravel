@@ -4,6 +4,8 @@ All notable changes to `resolvena/laravel`. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-22
+
 ### Added
 
 - HS256 JWT identity handoff, signed on the server with the workspace secret. With a secret set, the tag carries `data-user-token` by default. Tokens include `sub`, `iat`, `exp`, and optional `name`, `email`, `phone`, `plan` and `attributes`. Default lifetime is 3600 seconds, capped at 86400. `Resolvena::token()` issues a token for the signed-in user or for a given identity.
@@ -13,8 +15,6 @@ All notable changes to `resolvena/laravel`. The format follows [Keep a Changelog
 ### Changed
 
 - JWT is the default proof when a secret is configured. Legacy HMAC (`Resolvena::sign()`, `data-user` with `hash`) remains available with `RESOLVENA_SIGNATURE=hmac`. Without a secret, unsigned `data-user` is unchanged.
-
-## [0.1.1] — 2026-12-19
 
 ### Fixed
 
@@ -30,6 +30,6 @@ All notable changes to `resolvena/laravel`. The format follows [Keep a Changelog
 - The `Resolvena` facade: `tag()`, `attributes()`, `user()`, `sign()`, `locale()`, `enabled()`.
 - Tested on PHP 8.2–8.4 against Laravel 12 and 13. Laravel 11 is not supported: it carries unpatched security advisories that Composer refuses to install.
 
-[Unreleased]: https://github.com/Resolvena/resolvena-laravel/compare/v0.1.1...HEAD
-[0.1.1]: https://github.com/Resolvena/resolvena-laravel/releases/tag/v0.1.1
+[Unreleased]: https://github.com/Resolvena/resolvena-laravel/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Resolvena/resolvena-laravel/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Resolvena/resolvena-laravel/releases/tag/v0.1.0
