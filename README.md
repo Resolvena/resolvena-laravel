@@ -42,8 +42,20 @@ That's the whole setup. The messenger is in the corner of every page that uses t
 ## What it does
 
 - **Prints the tag.** One `async` script from Resolvena; the messenger itself lives in a frame the script opens, so a fix on the service reaches your site without a Composer update.
-- **Introduces the signed-in user, with proof.** The server signs the user's id with the workspace secret (`hmac_sha256(secret, id)`); Resolvena checks it before trusting the name and email. Nobody can edit the page and claim to be another customer. The secret never reaches the browser.
+- **Introduces the signed-in user, with proof.** When a secret is set, the server signs an HS256 JWT of the user's id and profile and puts it on the tag as `data-user-token`. Resolvena checks the signature before trusting any field inside it. Nobody can edit the page and claim to be another customer. Signing happens in Laravel, on the server. The secret never reaches the browser.
 - **Follows the app.** `App::getLocale()` decides Persian or English; the config or the component's props fix a theme, a corner or a locale.
+
+## Identity: JWT (recommended) and legacy HMAC
+
+JWT is the default whenever `RESOLVENA_IDENTITY_SECRET` is set. The token carries `sub` (the user id), `iat`, `exp`, and any of `name`, `email`, `phone`, `plan` and `attributes` that the package has. Every field inside a valid token is stored as a verified fact.
+
+The older HMAC handoff is still there. `Resolvena::sign($id)` is `hmac_sha256(secret, id)`, and `RESOLVENA_SIGNATURE=hmac` puts that hash on `data-user` the way earlier versions did. HMAC proves only the id; name, email, phone and plan beside it are unverified claims.
+
+Without a secret the tag still sends unsigned `data-user`, as a claim.
+
+**Keep the secret on the server.** Do not put `RESOLVENA_IDENTITY_SECRET` in Blade, JavaScript, a public env var, or a mobile app. A page gets a short-lived JWT that this package signed; it never gets the secret.
+
+A JWT lasts one hour by default (`RESOLVENA_TOKEN_TTL=3600`) and never more than a day.
 
 ## Configuration
 
@@ -53,7 +65,9 @@ That's the whole setup. The messenger is in the corner of every page that uses t
 | --- | --- | --- | --- |
 | `enabled` | `RESOLVENA_ENABLED` | `true` | Off means no tag, whatever else is set. |
 | `key` | `RESOLVENA_KEY` | — | The workspace's public key. No key, no tag. |
-| `secret` | `RESOLVENA_IDENTITY_SECRET` | — | Signs user ids. Without it users are sent as a claim. |
+| `secret` | `RESOLVENA_IDENTITY_SECRET` | — | Signs the user. Without it users are sent as a claim. Never expose this to the browser. |
+| `signature` | `RESOLVENA_SIGNATURE` | `jwt` | `jwt` (recommended) or `hmac` for the legacy id-only hash. |
+| `token_ttl` | `RESOLVENA_TOKEN_TTL` | `3600` | JWT lifetime in seconds. Capped at `86400`. |
 | `locale` | `RESOLVENA_LOCALE` | app locale | `fa` or `en`. |
 | `theme` | `RESOLVENA_THEME` | match the page | `light` or `dark`. |
 | `alignment` | `RESOLVENA_ALIGNMENT` | `right` | Which bottom corner. |
@@ -72,12 +86,17 @@ use Resolvena\Laravel\Facades\Resolvena;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;
 
-// Introduce users by your CRM id instead of the primary key, with a plan.
-// The id is signed after this runs, so it stays proven. Return null to
-// keep the visitor anonymous.
+// Introduce users by your CRM id instead of the primary key, with a plan,
+// a phone number and a few traits. The id is signed after this runs, so it
+// stays proven. Return null to keep the visitor anonymous.
 Resolvena::identifyUsing(function (Authenticatable $user, array $data): ?array {
     $data['id'] = $user->crm_id;
+    $data['phone'] = $user->phone;
     $data['plan'] = $user->subscription?->plan;
+    $data['attributes'] = [
+        'orders' => $user->orders()->count(),
+        'city' => $user->city,
+    ];
 
     return $data;
 });
@@ -86,7 +105,9 @@ Resolvena::identifyUsing(function (Authenticatable $user, array $data): ?array {
 Resolvena::loadWhen(fn (Request $request): bool => ! $request->is('admin/*'));
 ```
 
-`Resolvena::user()` returns exactly what the tag will carry, `Resolvena::sign($id)` the hash on its own, and `Resolvena::tag()` the whole tag as an `HtmlString` — for a layout that is not Blade.
+`attributes` is a flat map of at most 50 keys. Values must be strings, numbers or booleans.
+
+`Resolvena::user()` returns the identity fields the package resolved, `Resolvena::token()` the HS256 JWT, `Resolvena::sign($id)` the legacy HMAC on its own, and `Resolvena::tag()` the whole tag as an `HtmlString` — for a layout that is not Blade.
 
 ## Development
 

@@ -25,7 +25,7 @@ Move the _Unreleased_ notes under a version in `CHANGELOG.md` and tag `vX.Y.Z`. 
 
 ## Things that are already decided
 
-- **The secret stays on the server.** It signs the user's id in PHP and is never printed, never put on the page. A change that exposes it is a bug, not a feature.
+- **The secret stays on the server.** It signs the user in PHP (an HS256 JWT by default, or the legacy HMAC of the id) and is never printed, never put on the page. A change that exposes it is a bug, not a feature.
 - **The package carries no UI.** It prints one script tag; the messenger is served by Resolvena in its own frame. A change to how the messenger looks belongs in Resolvena, not here.
 - **The loader's names do not change.** `widget.js` installs `window.dastyar24` and posts messages with `source: "dastyar24"`; those predate the Resolvena brand and are a contract with every site that embeds the script.
 - **One tag, two spellings.** `<x-resolvena />` and `@resolvena` print the same thing through the same method. Anything the component can do, `Resolvena::tag()` can do without Blade.
